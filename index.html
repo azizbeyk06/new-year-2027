@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REYZO — New Year 2027</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+    <div class="meteor-layer" id="meteorLayer"></div>
+
+    <!-- TOSHKENT RAQAMLI SOATI -->
+    <div class="digital-clock">
+        <div class="clock-location">REYZO · TOSHKENT</div>
+        <div class="clock-time" id="digitalTime">00:00:00</div>
+        <div class="clock-label">UZBEKISTAN TIME</div>
+    </div>
+
+    <main class="scene">
+
+        <section class="intro-section" id="introSection">
+            <p class="subtitle">2026-YILNING OXIRGI</p>
+            <h2 class="intro">SONIYALARI</h2>
+
+            <!-- HAQIQIY STRELKALI SOAT -->
+            <div class="analog-clock" id="analogClock">
+                <div class="clock-number n12">12</div>
+                <div class="clock-number n3">3</div>
+                <div class="clock-number n6">6</div>
+                <div class="clock-number n9">9</div>
+
+                <div class="clock-hand hour-hand" id="hourHand"></div>
+                <div class="clock-hand minute-hand" id="minuteHand"></div>
+                <div class="clock-hand second-hand" id="secondHand"></div>
+                <div class="clock-center"></div>
+            </div>
+
+            <div class="year-container">
+                <div class="year" id="year">2026</div>
+                <div class="new-year" id="newYear">2027</div>
+            </div>
+
+            <div class="timer" id="timer">00:00:00</div>
+
+            <button
+    class="character"
+    id="character"
+    onclick="startCelebration()"
+    aria-label="Yangi yilni boshlash"
+    title="Raketani bosib, yangi yilni boshlang"
+>
+    🚀
+</button>
+        </section>
+
+        <!-- YANGI YIL TABRIGI -->
+        <section class="celebration" id="celebration">
+            <div class="celebration-line"></div>
+            <p class="greeting-top">A NEW BEGINNING</p>
+            <p class="greeting-main">YANGI YILINGIZ</p>
+            <p class="greeting-bottom">BILAN!</p>
+            <div class="celebration-line"></div>
+            <p class="greeting-footer">REYZO · 2027</p>
+        </section>
+
+        <!-- RAKETALAR VA MUSHАKBOZLIK -->
+        <div class="fireworks" id="fireworks"></div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
