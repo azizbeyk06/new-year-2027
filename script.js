@@ -474,3 +474,13 @@ function createMeteor() {
 }
 
 setInterval(createMeteor, 2600);
+// 2027-yil 1-yanvar, Toshkent vaqti bilan 00:00
+const newYearMoment = Date.UTC(2026, 11, 31, 19, 0, 0);
+
+// Yangi yil vaqtini tekshirish
+const newYearCheck = setInterval(() => {
+    if (Date.now() >= newYearMoment) {
+        clearInterval(newYearCheck);
+        startCelebration();
+    }
+}, 250);
