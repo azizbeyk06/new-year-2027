@@ -14,53 +14,47 @@ let celebrationStarted = false;
 let fireworkInterval = null;
 let goldInterval = null;
 
-// 2027-YIL — TOSHKENT VAQTI
-const targetDate = new Date("2027-01-01T00:00:00+05:00");
+// 2027-YIL — HAR BIR QURILMANING MAHALLIY VAQTI
+// Har kimda o'z vaqt zonasiga mos 1-yanvar 00:00
+const targetDate = new Date(2027, 0, 1, 0, 0, 0);
 
 // ======================================
 // YULDUZLAR
 // ======================================
 
-for (let i = 0; i < 180; i++) {
-    const star = document.createElement("div");
+if (stars) {
+    for (let i = 0; i < 180; i++) {
+        const star = document.createElement("div");
 
-    star.className = "star";
-    star.style.left = Math.random() * 100 + "vw";
-    star.style.top = Math.random() * 100 + "vh";
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 100 + "vh";
 
-    const size = Math.random() * 2.5 + 1;
+        const size = Math.random() * 2.5 + 1;
 
-    star.style.width = size + "px";
-    star.style.height = size + "px";
-    star.style.setProperty("--duration", (1.5 + Math.random() * 4) + "s");
-    star.style.animationDelay = Math.random() * 4 + "s";
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.setProperty(
+            "--duration",
+            (1.5 + Math.random() * 4) + "s"
+        );
+        star.style.animationDelay = Math.random() * 4 + "s";
 
-    stars.appendChild(star);
+        stars.appendChild(star);
+    }
 }
 
 // ======================================
-// TOSHKENT VAQTI
+// MAHALLIY VAQT
 // ======================================
 
-function getTashkentTime() {
-    const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Tashkent",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hourCycle: "h23"
-    }).formatToParts(new Date());
-
-    const values = {};
-
-    parts.forEach(part => {
-        values[part.type] = part.value;
-    });
+function getLocalTime() {
+    const now = new Date();
 
     return {
-        hour: Number(values.hour),
-        minute: Number(values.minute),
-        second: Number(values.second)
+        hour: now.getHours(),
+        minute: now.getMinutes(),
+        second: now.getSeconds()
     };
 }
 
@@ -69,7 +63,7 @@ function getTashkentTime() {
 // ======================================
 
 function updateClocks() {
-    const time = getTashkentTime();
+    const time = getLocalTime();
 
     const digitalTime = document.getElementById("digitalTime");
 
@@ -86,14 +80,24 @@ function updateClocks() {
                       time.minute * 0.5 +
                       time.second / 120;
 
-    document.getElementById("secondHand").style.transform =
-        `translateX(-50%) rotate(${secondAngle}deg)`;
+    const secondHand = document.getElementById("secondHand");
+    const minuteHand = document.getElementById("minuteHand");
+    const hourHand = document.getElementById("hourHand");
 
-    document.getElementById("minuteHand").style.transform =
-        `translateX(-50%) rotate(${minuteAngle}deg)`;
+    if (secondHand) {
+        secondHand.style.transform =
+            `translateX(-50%) rotate(${secondAngle}deg)`;
+    }
 
-    document.getElementById("hourHand").style.transform =
-        `translateX(-50%) rotate(${hourAngle}deg)`;
+    if (minuteHand) {
+        minuteHand.style.transform =
+            `translateX(-50%) rotate(${minuteAngle}deg)`;
+    }
+
+    if (hourHand) {
+        hourHand.style.transform =
+            `translateX(-50%) rotate(${hourAngle}deg)`;
+    }
 }
 
 updateClocks();
@@ -104,6 +108,8 @@ setInterval(updateClocks, 100);
 // ======================================
 
 function updateTimer() {
+    if (!timer) return;
+
     const difference = targetDate.getTime() - Date.now();
 
     if (difference <= 0) {
@@ -132,9 +138,15 @@ setInterval(updateTimer, 1000);
 
 function startCelebration() {
     if (celebrationStarted) return;
+
+    if (!character || !fireworks || !celebration) return;
+
     celebrationStarted = true;
 
     const clock = document.getElementById("analogClock");
+
+    if (!clock) return;
+
     const rocketRect = character.getBoundingClientRect();
     const clockRect = clock.getBoundingClientRect();
 
@@ -159,30 +171,35 @@ function startCelebration() {
 
     // Haqiqiy uchish animatsiyasi
     const flight = character.animate([
-    {
-        transform: "translate(-50%, -50%) rotate(" + angle + "deg) scale(1)",
-        opacity: 1
-    },
-    {
-        transform: `translate(calc(-50% + ${dx * 0.85}px), calc(-50% + ${dy * 0.85}px)) rotate(${angle}deg) scale(1.5)`,
-        opacity: 1,
-        offset: 0.85
-    },
-    {
-        transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${angle}deg) scale(1.8)`,
-        opacity: 0
-    }
-], {
-    duration: 1800,
-    easing: "cubic-bezier(.2,.7,.3,1)",
-    fill: "forwards"
-});
+        {
+            transform:
+                "translate(-50%, -50%) rotate(" +
+                angle + "deg) scale(1)",
+            opacity: 1
+        },
+        {
+            transform:
+                `translate(calc(-50% + ${dx * 0.85}px), calc(-50% + ${dy * 0.85}px)) rotate(${angle}deg) scale(1.5)`,
+            opacity: 1,
+            offset: 0.85
+        },
+        {
+            transform:
+                `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${angle}deg) scale(1.8)`,
+            opacity: 0
+        }
+    ], {
+        duration: 1800,
+        easing: "cubic-bezier(.2,.7,.3,1)",
+        fill: "forwards"
+    });
 
     // Raketa ortidan olov va tutun
     const trail = setInterval(() => {
         const rect = character.getBoundingClientRect();
 
         const smoke = document.createElement("div");
+
         smoke.style.position = "fixed";
         smoke.style.left = rect.left + rect.width / 2 + "px";
         smoke.style.top = rect.top + rect.height / 2 + "px";
@@ -216,7 +233,9 @@ function startCelebration() {
         createFullScreenExplosion(targetX, targetY);
 
         setTimeout(() => {
-            document.getElementById("newYear").classList.add("show-year");
+            const newYear = document.getElementById("newYear");
+
+            if (newYear) newYear.classList.add("show-year");
         }, 1600);
 
         setTimeout(() => {
@@ -230,7 +249,10 @@ function startCelebration() {
     };
 }
 
+// ======================================
 // BUTUN EKRANGA YOYILADIGAN ULKAN PORTLASH
+// ======================================
+
 function createFullScreenExplosion(x, y) {
     const colors = [
         "#ffd76a",
@@ -281,6 +303,7 @@ function createFullScreenExplosion(x, y) {
     // Ekranga yoyiladigan rangli zarralar
     for (let i = 0; i < 320; i++) {
         const particle = document.createElement("div");
+
         particle.className = "firework-particle";
 
         const angle = Math.random() * Math.PI * 2;
@@ -300,6 +323,7 @@ function createFullScreenExplosion(x, y) {
         particle.style.setProperty("--particle-life", "1.8s");
 
         const size = 3 + Math.random() * 5;
+
         particle.style.width = size + "px";
         particle.style.height = size + "px";
 
@@ -308,6 +332,7 @@ function createFullScreenExplosion(x, y) {
         setTimeout(() => particle.remove(), 2000);
     }
 }
+
 // ======================================
 // RAKETANI YERDAN OSMONGA OTISH
 // ======================================
@@ -418,8 +443,14 @@ function createExplosion(x, y) {
     fireworks.appendChild(flash);
 
     flash.animate([
-        { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
-        { opacity: 0, transform: "translate(-50%, -50%) scale(5)" }
+        {
+            opacity: 1,
+            transform: "translate(-50%, -50%) scale(1)"
+        },
+        {
+            opacity: 0,
+            transform: "translate(-50%, -50%) scale(5)"
+        }
     ], {
         duration: 350,
         easing: "ease-out"
@@ -433,6 +464,8 @@ function createExplosion(x, y) {
 // ======================================
 
 function createGoldParticles() {
+    if (!fireworks) return;
+
     const particle = document.createElement("div");
 
     particle.className = "gold-particle";
@@ -462,6 +495,9 @@ function createMeteor() {
     if (celebrationStarted) return;
 
     const layer = document.getElementById("meteorLayer");
+
+    if (!layer) return;
+
     const meteor = document.createElement("div");
 
     meteor.className = "meteor";
@@ -474,13 +510,12 @@ function createMeteor() {
 }
 
 setInterval(createMeteor, 2600);
-// 2027-yil 1-yanvar, Toshkent vaqti bilan 00:00
-const newYearMoment = Date.UTC(2026, 11, 31, 19, 0, 0);
 
-// Yangi yil vaqtini tekshirish
-const newYearCheck = setInterval(() => {
-    if (Date.now() >= newYearMoment) {
-        clearInterval(newYearCheck);
-        startCelebration();
-    }
-}, 250);
+// ======================================
+// AVTOMATIK YANGI YIL
+// ======================================
+
+// updateTimer har soniyada tekshiradi.
+// 2027-yil 1-yanvar 00:00 da startCelebration() ishga tushadi.
+// Vaqt har bir qurilmaning mahalliy vaqtiga mos hisoblanadi.
+// Qo'lda raketani bosish ham ishlaydi.
