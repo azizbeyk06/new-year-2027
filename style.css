@@ -874,3 +874,13 @@ body {
         height: 120px;
     }
 }
+
+/* Raketa ostidagi yozuv */
+.rocket-hint {
+    font-size: 13px;
+    color: #d8c8ff;
+    text-align: center;
+    margin-top: 8px;
+    opacity: 0.8;
+    letter-spacing: 0.5px;
+}
